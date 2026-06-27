@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Echo Pix - Real-time Audio Pixel Art</title>
+  <style>
+    /* Basic Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #101010;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    canvas {
+      border: 4px solid #00ffcc;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 255, 204, 0.2);
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .controls label {
+      font-size: 1.1rem;
+      font-weight: bold;
+    }
+
+    .controls input[type="range"],
+    .controls button {
+      transition: background-color 0.2s ease;
+      cursor: pointer;
+    }
+
+    .controls input[type="range"] {
+      width: 250px;
+      outline: none;
+    }
+
+    .controls button {
+      padding: 10px 20px;
+      font-size: 1rem;
+      background-color: #00ffcc;
+      color: #101010;
+      border: none;
+      border-radius: 5px;
+    }
+
+    .controls button:hover {
+      background-color: #00cccc;
+    }
+
+    .status,
+    .instructions {
+      margin-top: 15px;
+      font-size: 0.9rem;
+      color: #00ffcc;
+    }
+
+    .instructions {
+      margin-bottom: 30px;
+      text-align: center;
+      max-width: 600px;
+    }
+
+    .description {
+      font-size: 1rem;
+      text-align: center;
+      margin-bottom: 20px;
+      line-height: 1.5;
+      color: #cccccc;
+    }
+
+    .description strong {
+      color: #00ffcc;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Echo Pix</h1>
+<div class="description">
+  Welcome to <strong>Echo Pix</strong> — an interactive web application that creates stunning pixel art that reacts to audio input in real time. Grant microphone access, adjust the controls, and watch your pixel art come to life as it syncs with the sounds around you. Use the sliders to change color palettes and pattern density, and tap the buttons to reset, pause, or resume the animations. Have fun exploring the world of audio-reactive art!
+</div>
+<div class="instructions">
+  Adjust the controls below to interact with your audio-driven pixel art. If you deny microphone access, default visuals will be displayed for you to explore.
+</div>
+<canvas id="pixelCanvas" width="600" height="400"></canvas>
+
+<div class="controls">
+  <div>
+    <label for="colorPalette">Color Palette — Changes pixel art colors: <span id="colorPaletteValue">1</span></label><br>
+    <input type="range" id="colorPalette" min="1" max="5" step="1" value="1">
+  </div>
+
+  <div>
+    <label for="patternDensity">Pattern Density — Adjusts pixel pattern complexity: <span id="patternDensityValue">5</span></label><br>
+    <input type="range" id="patternDensity" min="1" max="10" step="1" value="5">
+  </div>
+
+  <button id="resetButton">Reset Pattern</button>
+  <button id="pauseButton">Pause</button>
+  <button id="resumeButton">Resume</button>
+</div>
+
+<p class="status">Audio input: <span id="audioStatus">Waiting for input...</span></p>
+
+<script src="script.js"></script>
+
+</body>
+</html>
